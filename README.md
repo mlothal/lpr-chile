@@ -17,12 +17,14 @@ lpr-chile/
 │   ├── auto_label_roboflow.py  # auto-etiquetado con workflow remoto
 │   └── benchmark.py            # mide FPS, latencia P50/P95/P99
 ├── src/
-│   ├── detector.py             # LicensePlateDetector
-│   ├── ocr.py                  # PlateReader + validate_chilean_plate
-│   ├── pipeline.py             # LPRPipeline
+│   ├── detector.py             # auto-descubrimiento de modelos
+│   ├── ocr.py                  # PlateReader (FastPlateOCR) + validate_chilean_plate
+│   ├── pipeline.py             # LPRPipeline, GenericPipeline, AnalyticsEngine, MockEngine
 │   ├── video_processor.py      # streams RTSP y video a 5 FPS
-│   └── image_processor.py      # imágenes sueltas o batch
-├── app/app.py                  # demo Gradio
+│   ├── image_processor.py      # imágenes sueltas o batch
+│   ├── gui_app.py              # ⭐ app de escritorio (tkinter + PIL)
+│   └── viewer_cv2.py           # viewer CLI rápido (OpenCV)
+├── app/app.py                  # demo web Gradio (alternativa)
 ├── notebooks/train_colab.ipynb # plantilla de entrenamiento Colab Pro
 └── delivery/                   # paquete final para software factory
 ```
@@ -100,15 +102,52 @@ nuevo `class_name`, y ejecutar todo. En 2-3 horas tendrás:
 
 ---
 
-## Cómo correr la app Gradio (demo local)
+## App de escritorio (recomendada)
+
+Interfaz nativa con imagen embebida, zoom, pan y panel de detecciones.
+
+```bash
+python src/gui_app.py --models-dir delivery/models
+```
+
+| Control | Acción |
+|---|---|
+| Rueda del mouse | Zoom in / out |
+| Click + arrastrar | Mover imagen (pan) |
+| Doble click | Ajustar a ventana |
+| Botón **Ajustar** | Fit-to-window |
+| Botón **100%** | Resolución 1:1 |
+| ◀ ▶ o flechas | Navegar directorio |
+| ESC | Detener video |
+
+Sin modelos entrenados, usar modo simulado:
+```bash
+python src/gui_app.py --mock
+```
+
+---
+
+## Viewer CLI rápido (OpenCV)
+
+Para pruebas rápidas desde la terminal sin levantar UI:
+
+```bash
+# Imagen
+python src/viewer_cv2.py --source foto.jpg --models-dir delivery/models
+
+# Video o RTSP
+python src/viewer_cv2.py --source video.mp4 --models-dir delivery/models
+python src/viewer_cv2.py --source rtsp://192.168.1.100/stream --models-dir delivery/models
+```
+
+---
+
+## App web Gradio (alternativa)
 
 ```bash
 python app/app.py
 ```
 Abre `http://localhost:7860` en el navegador.
-
-- **Tab Imagen**: sube una foto → bboxes anotados + tabla de patentes + JSON
-- **Tab Video**: sube un video → video anotado + tabla con timestamps
 
 Requiere al menos un modelo en `delivery/models/`.
 
