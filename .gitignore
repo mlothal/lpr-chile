@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Modelos entrenados (archivos pesados — subir manualmente o via Git LFS)
+delivery/models/*.pt
+delivery/models/*.onnx
+
+# Outputs generados
+output/
+*.mp4
+*.avi
+
+# Variables de entorno
+.env
+.env.*
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Temporales
+*.tmp
+*.bak

@@ -1,0 +1,56 @@
+# === CLASE A ENTRENAR ===
+# ⭐ Cambiar solo este archivo para nueva analítica
+class_name: "license_plate"
+class_aliases:
+  - "license_plate"
+  - "plate"
+  - "patente"
+  - "matricula"
+auxiliary_classes:
+  - "car"
+  - "motorcycle"
+  - "bus"
+  - "truck"
+
+# === RUTAS ===
+raw_data_dir: "data/raw"
+processed_data_dir: "data/processed"
+delivery_dir: "delivery"
+desktop_delivery_name: "lpr-chile-entrega"
+
+# === ENTRENAMIENTO ===
+model_sizes: ["n", "s"]
+epochs: 100
+imgsz: 640
+batch: 16
+patience: 20
+seed: 42
+
+# === AUGMENTATIONS ===
+# fliplr: 0.0 para LPR (NO invertir patentes); 0.5 para clases sin orientación crítica
+augmentations:
+  mosaic: 1.0
+  mixup: 0.1
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 10
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.0
+  flipud: 0.0
+
+# === INFERENCIA ===
+target_fps: 5
+detection_confidence: 0.45
+iou_threshold: 0.45
+
+# === OCR (solo para clases de texto) ===
+ocr_enabled: true
+ocr_language: "en"
+ocr_min_crop_size: 100
+
+# === VALIDACIÓN DE FORMATO (específico LPR chileno) ===
+plate_validation_enabled: true
+plate_regex_modern: "^[A-Z]{4}[0-9]{2}$"
+plate_regex_legacy: "^[A-Z]{2}[0-9]{4}$"

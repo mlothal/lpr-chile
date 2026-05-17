@@ -1,0 +1,30 @@
+# Core
+ultralytics>=8.3.0
+opencv-python>=4.9.0
+numpy>=1.24.0
+pillow>=10.0.0
+pandas>=2.0.0
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+
+# OCR — FastPlateOCR principal (especializado en patentes), fallbacks
+fast-plate-ocr>=0.3.0
+paddlepaddle>=2.6.0; python_version < "3.13"
+paddleocr>=2.7.0; python_version < "3.13"
+easyocr>=1.7.0
+
+# Auto-labeling Roboflow
+inference-sdk>=0.9.0
+roboflow>=1.1.0
+
+# Exportación y benchmarks
+onnx>=1.15.0
+onnxruntime>=1.17.0
+onnxsim>=0.4.0
+
+# Demo
+gradio>=4.20.0
+
+# Tests
+pytest>=8.0.0
+pytest-cov>=4.1.0
